@@ -1,0 +1,202 @@
+/* =========================================================
+   Dynamic Payroll & Commission Calculator - Custom Styles
+   ========================================================= */
+
+:root {
+    --brand-primary: #1e3a5f;
+    --brand-secondary: #2c6e49;
+    --brand-accent: #ffb703;
+    --bg-soft: #f4f7fb;
+    --border-soft: #e3e8ef;
+    --text-muted-soft: #6c7a89;
+}
+
+body {
+    background: linear-gradient(180deg, #eef2f8 0%, #e6ecf5 100%);
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    color: #1f2933;
+    min-height: 100vh;
+}
+
+.page-wrapper {
+    min-height: 100vh;
+}
+
+/* ---------------- Header ---------------- */
+.header-block .app-title {
+    font-weight: 700;
+    font-size: 2.25rem;
+    color: var(--brand-primary);
+    letter-spacing: -0.5px;
+}
+
+.header-block .app-subtitle {
+    color: var(--text-muted-soft);
+    font-size: 1.05rem;
+    max-width: 640px;
+    margin: 0.5rem auto 0 auto;
+}
+
+/* ---------------- Main Card ---------------- */
+.main-card {
+    border-radius: 1.1rem;
+    background-color: #ffffff;
+    box-shadow: 0 10px 35px rgba(30, 58, 95, 0.12) !important;
+}
+
+.section-title {
+    font-weight: 700;
+    color: var(--brand-primary);
+    border-bottom: 2px solid var(--border-soft);
+    padding-bottom: 0.75rem;
+}
+
+.subsection-title {
+    font-weight: 600;
+    color: var(--brand-primary);
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    letter-spacing: 0.06em;
+}
+
+/* ---------------- Input Section ---------------- */
+.input-section {
+    background-color: #ffffff;
+    border: 1px solid var(--border-soft);
+    border-radius: 0.85rem;
+}
+
+.form-label {
+    font-weight: 600;
+    color: #33455a;
+    font-size: 0.92rem;
+}
+
+.numeric-input {
+    border-radius: 0.55rem;
+    border: 1px solid #ccd6e0;
+    padding: 0.65rem 0.9rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.numeric-input:focus {
+    border-color: var(--brand-primary);
+    box-shadow: 0 0 0 0.2rem rgba(30, 58, 95, 0.15);
+}
+
+.numeric-input.is-invalid {
+    border-color: #dc3545;
+}
+
+.numeric-input.is-valid {
+    border-color: var(--brand-secondary);
+}
+
+/* Calculate Button */
+.btn-calculate {
+    background-color: var(--brand-primary);
+    border-color: var(--brand-primary);
+    color: #fff;
+    font-weight: 600;
+    border-radius: 0.6rem;
+    padding: 0.75rem 1rem;
+    letter-spacing: 0.02em;
+    transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-calculate:hover,
+.btn-calculate:focus {
+    background-color: var(--brand-secondary);
+    border-color: var(--brand-secondary);
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(44, 110, 73, 0.35);
+}
+
+.btn-calculate:active {
+    transform: translateY(0);
+}
+
+/* ---------------- Results Section ---------------- */
+.results-section {
+    background-color: var(--bg-soft);
+    border: 1px solid var(--border-soft);
+    border-radius: 0.85rem;
+    min-height: 100%;
+}
+
+.no-results {
+    min-height: 260px;
+}
+
+.payroll-summary {
+    display: flex;
+    flex-direction: column;
+    gap: 0.55rem;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.55rem 0.75rem;
+    background-color: #ffffff;
+    border-radius: 0.5rem;
+    border: 1px solid var(--border-soft);
+    font-size: 0.95rem;
+}
+
+.summary-row span:first-child {
+    color: var(--text-muted-soft);
+    font-weight: 500;
+}
+
+.summary-row span:last-child {
+    font-weight: 600;
+    color: #1f2933;
+}
+
+.summary-divider {
+    border: none;
+    border-top: 1px dashed #c4cdd8;
+    margin: 0.25rem 0;
+}
+
+.net-pay-row {
+    background: linear-gradient(135deg, var(--brand-primary), var(--brand-secondary));
+    color: #ffffff !important;
+    border-radius: 0.65rem;
+    padding: 1rem 1.1rem;
+    font-size: 1.15rem;
+    box-shadow: 0 8px 20px rgba(30, 58, 95, 0.25);
+}
+
+.net-pay-row span:first-child,
+.net-pay-row span:last-child {
+    color: #ffffff !important;
+    font-weight: 700;
+}
+
+/* ---------------- Alerts ---------------- */
+.alert-danger {
+    border-radius: 0.65rem;
+    border: none;
+    background-color: #fdecea;
+    color: #842029;
+}
+
+/* ---------------- Responsive tweaks ---------------- */
+@media (max-width: 767.98px) {
+    .header-block .app-title {
+        font-size: 1.65rem;
+    }
+
+    .input-section,
+    .results-section {
+        margin-bottom: 0.5rem;
+    }
+
+    .no-results {
+        min-height: 140px;
+    }
+}
